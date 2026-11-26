@@ -1,0 +1,40 @@
+ORDENACAO DISTRIBUIDA - Atividade 2 (Grupo 8)
+
+Ideia: o Cliente pergunta o tamanho do vetor e se ele sera digitado ou
+gerado aleatoriamente; depois divide o vetor entre varios Servidores
+(cada um em sua propria maquina/porta), em pedacos proporcionais ao numero
+de processadores de cada um. Cada Servidor ordena seu pedaco PARALELAMENTE
+(Ordenadora/Mergeadora da atividade 1) e os resultados sao mergeados, tambem
+pelos Servidores, ate sobrar um so vetor ordenado.
+
+Baseado nos exemplos do professor:
+    Servidor/Servidor             <- exemplo 1 (Servidor, com o comando "desativar")
+    Servidor/AceitadoraDeConexao  <- exemplo 1 + join na SupervisoraDeConexao
+                                     (atende um cliente por vez)
+    Servidor/SupervisoraDeConexao <- exemplo 1, atendendo PedidoDeCapacidade,
+                                     PedidoDeOrdenacao, PedidoDeMergeamento e
+                                     PedidoParaSair
+    Parceiro                      <- igual ao do professor
+    Comunicado, PedidoParaSair,
+    ComunicadoDeDesligamento      <- iguais (+ serialVersionUID)
+    Resultado                     <- agora contem o vetor resultante; dele
+                                     herdam OrdenacaoPronta e MergeamentoPronto
+    Cliente/Cliente               <- exemplo 1 (conexao) + exemplo 2 (Coordenador)
+    Cliente/ConversaComServidor   <- exemplo 2 (ConversaComTrabalhador)
+
+Compilar (uma vez em cada pasta):
+    cd Servidor && javac -encoding UTF-8 *.java utils/*.java
+    cd Cliente  && javac -encoding UTF-8 *.java utils/*.java
+
+Executar (um terminal/maquina por servidor; porta padrao 3000):
+    cd Servidor && java Servidor 3000
+
+Depois, em outro terminal:
+    cd Cliente  && java Cliente localhost:3000 192.168.0.11:3000
+
+Em maquinas diferentes, troque "localhost" pelo IP de cada servidor
+(e libere a porta no firewall). Para vetores muito grandes use, por
+exemplo, java -Xmx8G Cliente ... (e tambem no Servidor).
+
+IMPORTANTE: as classes de comunicado (e utils/Vector) devem ser IGUAIS nas
+pastas Cliente e Servidor; se alterar uma, copie para a outra.
